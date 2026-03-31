@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk to the Apple!</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive; /* Fun font for a cartoon vibe */
+            background: #e1f5fe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* The Fruit Character */
+        #fruit-character {
+            font-size: 120px;
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .bounce { animation: bounce 0.5s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+        /* Speech Bubble */
+        #speech-bubble {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 300px;
+            text-align: center;
+            margin-bottom: 30px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        #speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: white transparent;
+            transform: translateX(-50%);
+        }
+
+        /* Input Bar */
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            padding: 15px;
+            border-radius: 30px;
+            border: 2px solid #ff6b6b;
+            outline: none;
+            width: 250px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            background: #ff6b6b;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="speech-bubble">Hi! I'm Andy. Ask me something!</div>
+    
+    <div id="fruit-character">🍎</div>
+
+    <div class="input-container">
+        <input type="text" id="user-input" placeholder="Type here (e.g. 'hello', 'joke')...">
+        <button onclick="talkToFruit()">Ask!</button>
+    </div>
+
+    <script>
+        const responses = {
+            "hello": "Hey there, human! Looking fresh today!",
+            "hi": "Salutations! Ready to get fruity?",
+            "joke": "Why did the banana go to the doctor? Because it wasn't peeling well! 😂",
+            "name": "I'm Andy the Red Delicious!",
+            "bye": "See ya! Don't let the worms bite!",
+            "default": "Hmm, I don't know that word, but I bet it tastes sweet!"
+        };
+
+        function talkToFruit() {
+            const inputField = document.getElementById('user-input');
+            const bubble = document.getElementById('speech-bubble');
+            const apple = document.getElementById('fruit-character');
+            const text = inputField.value.toLowerCase().trim();
+
+            // Character Animation
+            apple.classList.add('bounce');
+            setTimeout(() => apple.classList.remove('bounce'), 1000);
+
+            // Logic to find response
+            let found = false;
+            for (let key in responses) {
+                if (text.includes(key)) {
+                    bubble.innerText = responses[key];
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) bubble.innerText = responses["default"];
+            
+            inputField.value = ""; // Clear input
+        }
+
+        // Allow pressing "Enter" to trigger the button
+        document.getElementById('user-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') talkToFruit();
+        });
+    </script>
+</body>
+</html>
